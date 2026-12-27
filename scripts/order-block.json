@@ -1,0 +1,22 @@
+{
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "caption": "Your order block keeps getting stopped out? Check these 3 things first\n\n1. Is it unmitigated?\n2. Was there strong displacement?\n3. Does it match the higher timeframe bias?\n\nWhich one do you skip most often? A (unmitigated), B (displacement) or C (bias)? Comment below\n\nSave this for your next chart review.\n\nEducational content only, not financial advice. Charts are illustrative.\n\n#orderblock #smartmoneyconcepts #xauusd #goldtrading #forexeducation",
+  "scenes": [
+    {"kind": "hook", "head": "Your order block keeps getting stopped out?", "sub": "Here's why.", "min": 3.2,
+     "voice": "Your order block keeps getting stopped out? Here's why."},
+    {"kind": "reason", "tag_top": "REASON 1 OF 3", "head": "It isn't unmitigated", "sub": "Price already came back to the zone once. The orders are gone.",
+     "wps": [105, 101, 110, 101.5, 95], "segs": [8, 9, 10, 10], "zone": {"lo": 100, "hi": 102.2, "i0": 8}, "zone_label": "ORDER BLOCK",
+     "marks": [[8, 101, "Tap 1"], [27, 101.3, "Tap 2: already used"]], "min": 6,
+     "voice": "Reason one. It isn't unmitigated. Price already came back to the zone once, so the orders are gone."},
+    {"kind": "reason", "tag_top": "REASON 2 OF 3", "head": "There was no displacement", "sub": "A slow, weak move away means few real orders were placed there.",
+     "wps": [104, 100.8, 102.4, 101.6, 102.9, 102.1, 103.2, 100.5], "segs": [6, 5, 5, 5, 5, 5, 8], "zone": {"lo": 100, "hi": 102.0, "i0": 6}, "zone_label": "ORDER BLOCK",
+     "marks": [[22, 102.9, "Weak move away"]], "min": 6,
+     "voice": "Reason two. There was no displacement. A weak, slow move away means few real orders were placed there."},
+    {"kind": "reason", "tag_top": "REASON 3 OF 3", "head": "It fights the higher timeframe", "sub": "A bullish zone inside a bearish weekly trend is just a bounce.", "banner": "WEEKLY: BEARISH",
+     "wps": [121, 112, 109, 113, 108.5, 104, 99], "segs": [8, 6, 5, 5, 6, 8], "zone": {"lo": 107.8, "hi": 110, "i0": 13}, "zone_label": "BULLISH ORDER BLOCK",
+     "marks": [[24, 113, "Just a bounce"]], "min": 6,
+     "voice": "Reason three. It fights the higher timeframe. A bullish zone inside a bearish weekly trend is just a bounce."},
+    {"kind": "close", "head": "Check all three before you enter. No confirmation, no trade.", "opts": ["Unmitigated", "Displacement", "Higher timeframe bias"], "sub": "Which one do you skip? Comment A, B or C", "min": 6,
+     "voice": "Check all three before you enter. No confirmation, no trade. Which one do you skip? Comment A, B or C. Educational only, not financial advice."}
+  ]
+}
