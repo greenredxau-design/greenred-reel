@@ -1,0 +1,42 @@
+name: Make reel
+
+on:
+  push:
+    paths:
+      - 'scripts/*.json'
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Script file, for example scripts/order-block.json'
+        required: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install pillow numpy imageio-ffmpeg
+      - name: Pick scripts
+        id: pick
+        env:
+          INPUT_SCRIPT: ${{ github.event.inputs.script }}
+        run: |
+          if [ -n "$INPUT_SCRIPT" ]; then
+            echo "files=$INPUT_SCRIPT" >> "$GITHUB_OUTPUT"
+          else
+            echo "files=$(git diff --name-only HEAD^ HEAD -- 'scripts/*.json' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Render reel
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python render_from_script.py ${{ steps.pick.outputs.files }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: out/
